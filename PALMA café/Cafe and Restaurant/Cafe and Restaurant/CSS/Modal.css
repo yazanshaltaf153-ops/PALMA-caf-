@@ -1,0 +1,53 @@
+.modal {
+    z-index: 3;
+    display: none;
+    padding-top: 100px;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    overflow: scroll;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    margin: 20px auto;
+    background-color: #fff;
+    position: relative;
+    padding: 0;
+    outline: 0;
+    width: 900px;
+    animation: animatezoom 0.6s;
+    border-radius: 10px;
+    width: 1035px;
+    margin-bottom: 200px;
+}
+
+@keyframes animatezoom {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+}
+
+.close-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 18px;
+    border-top-right-radius: 10px;
+}
+
+.container {
+    padding: 1px 16px;
+}
+
+.header {
+    color: #fff;
+    background-color: #000;
+    border-radius: 10px;
+}
+

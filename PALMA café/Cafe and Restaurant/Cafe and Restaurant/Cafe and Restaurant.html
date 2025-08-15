@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PAlMA café </title>
+
+    <style>
+        @font-face {
+            font-family: 'Raleway';
+            src: url('Fonts/Raleway.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        html {
+            box-sizing: border-box;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+            background-color: black;
+            color: rgb(102, 87, 0);
+        }
+
+        h1,
+        h2 {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-weight: 400;
+            margin: 10px 0;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        body {
+            background-color: rgb(0, 0, 0);
+            font-family: 'Raleway', sans-serif;
+            color: rgb(102, 87, 0);
+            margin: 0;
+        }
+
+        .title {
+            position: absolute;
+            top: 0%;
+            left: 20%;
+            right: 20%;
+            color: #BD5D1E;
+            font-size: 80px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        .stars {
+            position: absolute;
+            top: 215%;
+            left: 17.5%;
+            width: 500px;
+            height: 200px;
+            margin-left: -250px;
+        }
+
+        .copyright {
+            position: absolute;
+            top: 225%;
+            left: 50%;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 300;
+            width: 540px;
+            height: 200px;
+            margin-left: -250px;
+        }
+
+        .nav-bar {
+            position: absolute;
+            display: flex;
+            top: 220%;
+            left: 48.2%;
+            flex-wrap: wrap;
+            width: 500px;
+            height: 200px;
+            margin-left: -250px;
+        }
+
+        /* NEW */
+        .info-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .info-modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .info-close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .info-close-button:hover,
+        .info-close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        .social-icon {
+            position: absolute;
+            display: flex;
+            top: 213%;
+            left: 54%;
+            flex-wrap: wrap;
+            width: 500px;
+            height: 200px;
+            margin-left: -250px;
+        }
+
+        .social-icon,
+        .nav-bar-item {
+            list-style: none;
+        }
+
+        .social-icon-img {
+            width: 30px;
+            font-size: 2rem;
+            color: #fff;
+            margin: 0 10px;
+            display: inline-block;
+            transition: 0.5s;
+        }
+
+        .social-icon-img:hover {
+            transform: translateY(-10px);
+        }
+
+        .nav-bar-link {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 0 10px;
+            display: inline-block;
+            transition: 0.5s;
+            text-decoration: none;
+            opacity: 0.75;
+            font-weight: 300;
+        }
+
+        .nav-bar-link:hover {
+            opacity: 1;
+        }
+
+        #para1 {
+            font-size: 35px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #B26331ff;
+            position: absolute;
+            top: 1100px;
+            right: 30px;
+            -webkit-text-stroke: 1px black;
+        }
+
+        #para2 {
+            font-size: 40px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #B26331ff;
+            position: absolute;
+            top: 1100px;
+            left: 30px;
+            -webkit-text-stroke: 1px black;
+        }
+
+        #para3 {
+            font-size: 40px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #B26331ff;
+            position: absolute;
+            -webkit-text-stroke: 1px black;
+        }
+
+        .modal-buttons {
+            position: relative;
+            background-color: #BD5D1E;
+            color: rgb(9, 0, 0);
+            border-bottom: 50px;
+            font-size: 30px;
+            border-radius: 10px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            transition: transform 0.3s ease-in-out;
+            width: 1600px;
+            margin: 15px;
+        }
+
+        .modal-buttons:hover {
+            color: rgb(36, 31, 1);
+            transform: scale(1.1);
+        }
+
+        #main-buttons {
+            position: absolute;
+            top: 350px;
+            margin-left: 100px;
+            margin-right: 100px;
+        }
+
+        #video-container {
+            background-color: rgb(53, 51, 51);
+            padding: 10px;
+        }
+
+        #video-container video {
+            margin: 10px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #video-container video:hover {
+            transform: scale(1.1);
+        }
+    </style>
+
+    <link rel="stylesheet" href="CSS/Modal.css">
+    <link rel="stylesheet" href="CSS/Menu.css">
+    <link rel="stylesheet" href="CSS/Order.css">
+    <link rel="stylesheet" href="CSS/Cart.css">
+    <link rel="stylesheet" href="CSS/Pop-Up.css">
+</head>
+
+<body>
+
+    <!-- Main Background -->
+    <div>
+        <img src="Images/Main-Dining-Room-2.webp" style="width: 100%; height: auto;">
+
+        <p id="para1">Monday - Friday: 10 AM - 12 PM | Saturday: 9 AM - 11 PM</p>
+        <p id="para2">Abdali-Amman</p>
+    </div>
+
+    <!-- Title -->
+    <h1 class="title">Palma Cafe & Restaurant</h1>
+
+    <!-- Buttons -->
+    <div id="main-buttons">
+        <p><button onclick="document.getElementById('menu-modal').style.display='block'"
+                class="modal-buttons">Menu</button></p>
+        <p><button onclick="document.getElementById('make-order-modal').style.display='block'"
+                class="modal-buttons">Make Order</button></p>
+        <p><button onclick="document.getElementById('my-orders-modal').style.display='block'" class="modal-buttons">My
+                Orders</button></p>
+    </div>
+
+    <!-- Videos-->
+    <div id="video-container">
+        <p id="para3">Presentation Videos:</p>
+
+        <video width="430" height="500" controls>
+            <source src="Videos/Pexels Videos 1111420.mp4" type="video/mp4">
+        </video>
+
+        <video width="480" height="500" controls>
+            <source src="Videos/video.mp4" type="video/mp4">
+        </video>
+
+        <video width="520" height="500" controls>
+            <source src="Videos/video_preview_h264.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Social Icons -->
+    <ul class="social-icon">
+        <li><a href="https://www.facebook.com"><img src="Icons/facebook.png" class="social-icon-img"></a></li>
+        <li><a href="https://x.com/"><img src="Icons/twitter.png" class="social-icon-img"></a></li>
+        <li><a href="https://web.whatsapp.com/"><img src="Icons/whatsapp.png" class="social-icon-img"></a></li>
+        <li><a href="https://www.instagram.com/"><img src="Icons/instagram.png" class="social-icon-img"></a></li>
+    </ul>
+
+    <!-- Navigation Bar -->
+    <ul class="nav-bar">
+        <li class="nav-bar-item"><a class="nav-bar-link" href="#" onclick="displayInfoModal('about')">About</a></li>
+        <li class="nav-bar-item"><a class="nav-bar-link" href="#" onclick="displayInfoModal('contact')">Contact</a></li>
+        <li class="nav-bar-item"><a class="nav-bar-link" href="#" onclick="displayInfoModal('team')">Team</a></li>
+        <li class="nav-bar-item"><a class="nav-bar-link" href="#">Home</a></li>
+        <li class="nav-bar-item"><a class="nav-bar-link" href="#">Services</a></li>
+    </ul>
+    <!-- About Modal -->
+    <div id="about" class="info-modal">
+        <div class="info-modal-content">
+            <span class="info-close-button" onclick="closeInfoModal('about')">&times;</span>
+            <h2>About Us</h2>
+            <p>Palma Cafe & Restaurant offers a luxurious dining experience with exquisite dishes and a beautiful
+                ambiance.</p>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact" class="info-modal">
+        <div class="info-modal-content">
+            <span class="info-close-button" onclick="closeInfoModal('contact')">&times;</span>
+            <h2>Contact Us</h2>
+            <p>For reservations or inquiries, please call us at (962) 0791888000 or email us at info@palma-restaurant.com.
+            </p>
+        </div>
+    </div>
+
+    <!-- Team Modal -->
+    <div id="team" class="info-modal">
+        <div class="info-modal-content">
+            <span class="info-close-button" onclick="closeInfoModal('team')">&times;</span>
+            <h2>Our Team</h2>
+            <p>Meet the talented chefs and staff who make Palma Cafe & Restaurant a delightful dining experience.</p>
+        </div>
+    </div>
+
+
+    <p class="copyright">&copy;2024 Moyad Rwashdeh, Mohammad Jbara, Yazan Shaltaf, Osama Aleasha | All Rights Reserved
+    </p>
+
+    <img src="Images/Stars.png" style="width: 20%; height: auto;" class="stars">
+
+
+
+    <!-- Menu Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content">
+
+            <div class="container menu-header">
+                <span onclick="document.getElementById('menu-modal').style.display='none'"
+                    class="button close-button">x</span>
+                <h1>Menu</h1>
+            </div>
+
+            <div class="container menu-section">
+                <h2 class="menu-category">Starters</h2>
+                <div class="menu-item"><span>Tomato Soup</span><b>2.50 JD</b></div>
+                <div class="menu-item"><span>Chicken Salad</span><b>3.50 JD</b></div>
+                <div class="menu-item"><span>Bread and Butter</span><b>1.00 JD</b></div>
+            </div>
+
+            <div class="container menu-section">
+                <h2 class="menu-category">Main Courses</h2>
+                <div class="menu-item"><span>Grilled Fish and Potatoes</span><b>8.50 JD</b></div>
+                <div class="menu-item"><span>Italian Pizza</span><b>5.50 JD</b></div>
+                <div class="menu-item"><span>Veggie Pasta</span><b>4.00 JD</b></div>
+                <div class="menu-item"><span>Chicken and Potatoes</span><b>6.50 JD</b></div>
+                <div class="menu-item"><span>Deluxe Burger</span><b>5.00 JD</b></div>
+            </div>
+
+            <div class="container menu-section">
+                <h2 class="menu-category">Desserts</h2>
+                <div class="menu-item"><span>Fruit Salad</span><b>2.50 JD</b></div>
+                <div class="menu-item"><span>Ice Cream</span><b>2.00 JD</b></div>
+                <div class="menu-item"><span>Chocolate Cake</span><b>4.00 JD</b></div>
+            </div>
+
+            <div class="container menu-section">
+                <h2 class="menu-category">Coffee</h2>
+                <div class="menu-item"><span>Espresso</span><b>2.50 JD</b></div>
+                <div class="menu-item"><span>Latte</span><b>3.00 JD</b></div>
+                <div class="menu-item"><span>Cappuccino</span><b>4.50 JD</b></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Make Order Modal -->
+    <div id="make-order-modal" class="modal">
+        <div class="modal-content">
+
+            <div class="container header">
+                <span onclick="document.getElementById('make-order-modal').style.display='none'; addOrders();"
+                    class="button close-button">x</span>
+                <h1>Make an Order</h1>
+            </div>
+
+            <div class="container">
+                <p>Fill out the form below to make an order:</p>
+                <form id="submit">
+                    <p><input class="input" type="text" placeholder="Name" required name="name"></p>
+                    <p><input class="input" type="text" placeholder="Phone" required name="phone"></p>
+                    <p>
+                        <select id="list" class="input" required name="order_item">
+                            <option value="" disabled selected>Select Item</option>
+                            <option value="Tomato Soup">Tomato Soup</option>
+                            <option value="Chicken Salad">Chicken Salad</option>
+                            <option value="Bread and Butter">Bread and Butter</option>
+                            <option value="Grilled Fish and Potatoes">Grilled Fish and Potatoes</option>
+                            <option value="Italian Pizza">Italian Pizza</option>
+                            <option value="Veggie Pasta">Veggie Pasta</option>
+                            <option value="Chicken and Potatoes">Chicken and Potatoes</option>
+                            <option value="Deluxe Burger">Deluxe Burger</option>
+                            <option value="Fruit Salad">Fruit Salad</option>
+                            <option value="Ice Cream">Ice Cream</option>
+                            <option value="Chocolate Cake">Chocolate Cake</option>
+                            <option value="Espresso">Espresso</option>
+                            <option value="Latte">Latte</option>
+                            <option value="Cappuccino">Cappuccino</option>
+                        </select>
+                    </p>
+                    <p><input id="quantity" class="input" type="number" placeholder="Quantity" required name="quantity"
+                            min="1"></p>
+                    <p><button class="button" type="submit">PLACE ORDER</button></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="my-orders-modal" class="modal">
+        <div class="modal-content">
+
+            <div class="container header">
+                <span onclick="document.getElementById('my-orders-modal').style.display='none';"
+                    class="button close-button">x</span>
+                <h1>My Orders</h1>
+            </div>
+
+            <div id="cart" class="container"></div>
+
+            <div id="subtotal" style="display: none;" class="container">
+                <h1 id="subtotal-price"></h1>
+                <button onclick="document.getElementById('confirm-pop-up').style.display = 'block'; clearCart();"
+                    id="confirm-button">Confirm</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Order Pop-Up -->
+    <div id="order-pop-up" class="pop-up">
+        <div class="pop-up-content">
+
+            <div class="container">
+                <h1>Info</h1>
+            </div>
+
+            <div style="padding-top: 20px; padding-left: 20px;" class="container">
+                <h2 id="info"></h2>
+            </div>
+
+            <div class="container">
+                <button class="pop-up-button"
+                    onclick="document.getElementById('order-pop-up').style.display='none';">Ok</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Confirm Pop-Up -->
+    <div id="confirm-pop-up" class="pop-up">
+        <div class="pop-up-content">
+
+            <div class="container">
+                <h1>Info</h1>
+            </div>
+
+            <div style="padding-top: 20px; padding-left: 20px;" class="container">
+                <h2>Thanks for ordering from us, Enjoy your meal!</h2>
+            </div>
+
+            <div class="container">
+                <button class="pop-up-button"
+                    onclick="document.getElementById('confirm-pop-up').style.display='none';">Ok</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        // Initialize the order index and the orders array
+        var index = 0;
+        var orders = [];
+
+        // Declare variables to store item details and subtotal
+        var item;
+        var quantity;
+        var price;
+        var subtotal = 0;
+
+        // Add an event listener to the submit button to handle the order submission
+        document.getElementById("submit").addEventListener("submit", takeOrder);
+
+        // Function to handle order submission
+        function takeOrder(event) {
+            event.preventDefault(); // Prevent the form from submitting
+
+            // Get the selected item and quantity from the form
+            item = document.getElementById("list").value;
+            quantity = document.getElementById("quantity").value;
+
+            // Retrieve all menu items
+            var menuItems = document.getElementsByClassName('menu-item');
+
+            // Loop through menu items to find the selected item and its price
+            for (var i = 0; i < menuItems.length; i++) {
+                var nameElement = menuItems[i].getElementsByTagName('span')[0];
+                var priceElement = menuItems[i].getElementsByTagName('b')[0];
+
+                if (nameElement.textContent == item) {
+                    price = parseFloat(priceElement.textContent);
+                }
+            }
+
+            // Add the order to the orders array
+            orders[index] = { item, price, quantity };
+            index++;
+
+            // Display the order pop-up
+            document.getElementById("order-pop-up").style.display = "block";
+            getItemName();
+        }
+
+        // Function to add orders to the cart
+        function addOrders() {
+            // Get the cart element
+            var cart = document.getElementById("cart");
+
+            for (var i = 0; i < orders.length; i++) {
+                // Append each order item to the cart
+                cart.innerHTML += `<div class="cart-item">
+                                       <img class="cart-img" src="Menu/${orders[i].item}.jpg">
+                                       <h1 class="name">${orders[i].item}</h1>
+                                       <h2 class="price">${orders[i].price * orders[i].quantity} J.D</h2>
+                                       <div class="circle"><p class="paragraph">${orders[i].quantity}</p></div>
+                                   </div>`;
+
+                // Update the subtotal
+                subtotal += orders[i].price * orders[i].quantity;
+            }
+
+            // Display the subtotal price
+            document.getElementById("subtotal-price").innerHTML = "Subtotal: " + subtotal + " J.D";
+
+            // Show the subtotal section
+            if (orders.length > 0) {
+                document.getElementById("subtotal").style.display = "block";
+            }
+
+            // Reset the orders array and index
+            orders.length = 0;
+            index = 0;
+        }
+
+        // Function to clear the cart
+        function clearCart() {
+            // Hide the orders modal
+            document.getElementById('my-orders-modal').style.display = "none";
+
+            // Clear the cart content
+            var cart = document.getElementById('cart');
+            cart.innerHTML = "";
+
+            // Hide the subtotal section and reset the subtotal
+            document.getElementById("subtotal").style.display = "none";
+            subtotal = 0;
+        }
+
+        // Function to display a message when an item is added to the cart
+        function getItemName() {
+            document.getElementById("info").innerHTML = item + " has been added to your cart";
+        }
+
+        //new
+        function displayInfoModal(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        function closeInfoModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

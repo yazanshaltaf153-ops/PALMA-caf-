@@ -1,0 +1,35 @@
+.menu-section {
+    padding: 20px;
+}
+
+.menu-category {
+    font-size: 24px;
+    color: #fff;
+    background-color: #333;
+    padding: 10px;
+    margin: 0;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.menu-item {
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.menu-item:hover {
+    transform: scale(.9);
+}
+
+.menu-item b {
+    color: #c00;
+}
+
+.menu-header {
+    color: #fff;
+    background-color: rgb(51, 51, 51);
+    border-radius: 10px;
+}
